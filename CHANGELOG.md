@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## v0.2.9 - 2026-12-13
+
+- Allow httpoison 3 (hackney 4), which fixes the hackney 1.x advisories
+- Publish to the `ycm` organisation by default
+
 ## v0.2.7 - 2021-09-03
 
 - Bumped httpoison and cachex to eliminate deprecation warnings

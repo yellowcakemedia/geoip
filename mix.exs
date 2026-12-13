@@ -2,7 +2,7 @@ defmodule GeoIP.Mixfile do
   use Mix.Project
 
   @source_url "https://github.com/navinpeiris/geoip"
-  @version "0.2.8"
+  @version "0.2.9"
 
   def project do
     [
@@ -29,11 +29,14 @@ defmodule GeoIP.Mixfile do
 
   defp deps do
     [
-      {:httpoison, "~> 2.1"},
+      {:httpoison, "~> 2.1 or ~> 3.0"},
       {:jason, "~> 1.1"},
       {:cachex, "~> 4.0"},
       {:ex_doc, ">= 0.0.0", only: :dev, runtime: false},
       {:mock, "~> 0.3.3", only: :test},
+      # override: mock caps meck at 0.9, which does not compile on OTP 29.
+      # Test only. Remove once mock allows meck 1.x.
+      {:meck, "~> 1.2", only: :test, override: true},
       {:excoveralls, "~> 0.15", only: :test}
     ]
   end
@@ -47,7 +50,8 @@ defmodule GeoIP.Mixfile do
       licenses: ["MIT"],
       links: %{
         "GitHub" => @source_url
-      }
+      },
+      organization: "ycm"
     ]
   end
 
