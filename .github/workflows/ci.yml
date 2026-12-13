@@ -17,9 +17,9 @@ jobs:
     name: Lint
     strategy:
       matrix:
-        os: ["ubuntu-20.04"]
-        elixir: ["1.14"]
-        otp: ["25"]
+        os: ["ubuntu-latest"]
+        elixir: ["1.20.5"]
+        otp: ["29.2"]
     steps:
       - uses: actions/checkout@v3
       - uses: erlef/setup-beam@v1
@@ -47,19 +47,8 @@ jobs:
       fail-fast: false
       matrix:
         os: ["ubuntu-latest"]
-        elixir: ["1.15", "1.14", "1.13", "1.12"]
-        otp: ["26", "25"]
-        exclude:
-          - elixir: "1.12"
-            otp: "25"
-          - elixir: "1.12"
-            otp: "26"
-          - elixir: "1.13"
-            otp: "26"
-        include:
-          - elixir: "1.14"
-            opt: "25"
-            coverage: coverage
+        elixir: ["1.20.5"]
+        otp: ["29.2"]
     steps:
       - uses: actions/checkout@v3
       - uses: erlef/setup-beam@v1
@@ -69,5 +58,3 @@ jobs:
       - run: mix deps.get --only test
       - run: mix deps.compile
       - run: mix test
-      - run: mix coveralls.github
-        if: ${{matrix.coverage}}
