@@ -63,7 +63,7 @@ defmodule GeoIP.Mixfile do
         "README.md": [title: "Overview"]
       ],
       main: "readme",
-      assets: "assets",
+      assets: %{"assets" => "assets"},
       logo: "assets/icon.png",
       source_url: @source_url,
       homepage_url: @source_url,
